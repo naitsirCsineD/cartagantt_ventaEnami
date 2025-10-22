@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Plan Gantt - Trámite ENAMI</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', { packages: ['gantt'] });
+      google.charts.setOnLoadCallback(drawChart);
+
+      function daysToMilliseconds(days) {
+        return days * 24 * 60 * 60 * 1000;
+      }
+
+      function drawChart() {
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'ID');
+        data.addColumn('string', 'Actividad');
+        data.addColumn('string', 'Responsable');
+        data.addColumn('date', 'Inicio');
+        data.addColumn('date', 'Fin');
+        data.addColumn('number', 'Duración');
+        data.addColumn('number', 'Porcentaje');
+        data.addColumn('string', 'Dependencia');
+
+        data.addRows([
+          ['1', 'Preparación de antecedentes técnicos y legales', 'Técnico / Legal',
+            new Date(2025, 9, 22), new Date(2025, 10, 1), null, 0, null],
+          ['2', 'Elaboración del proyecto minero (PEA, PES o PET)', 'Ingeniero en Minas / Consultor',
+            new Date(2025, 9, 27), new Date(2025, 10, 16), null, 0, '1'],
+          ['3', 'Ingreso del proyecto al SERNAGEOMIN (STE)', 'Productor / Ingeniero',
+            new Date(2025, 10, 16), new Date(2025, 10, 19), null, 0, '2'],
+          ['4', 'Evaluación técnica del SERNAGEOMIN', 'SERNAGEOMIN',
+            new Date(2025, 10, 19), new Date(2025, 11, 14), null, 0, '3'],
+          ['5', 'Resolución de aprobación del proyecto', 'SERNAGEOMIN',
+            new Date(2025, 11, 14), new Date(2025, 11, 19), null, 0, '4'],
+          ['6', 'Inscripción y registro de faena minera', 'SERNAGEOMIN',
+            new Date(2025, 11, 19), new Date(2025, 11, 24), null, 0, '5'],
+          ['7', 'Empadronamiento ante ENAMI', 'ENAMI',
+            new Date(2025, 11, 24), new Date(2025, 11, 31), null, 0, '6'],
+          ['8', 'Firma de convenio o contrato ENAMI', 'ENAMI',
+            new Date(2025, 11, 31), new Date(2026, 0, 3), null, 0, '7'],
+          ['9', 'Primera entrega de mineral', 'Productor / ENAMI',
+            new Date(2026, 0, 3), new Date(2026, 0, 8), null, 0, '8'],
+          ['10', 'Liquidación y pago inicial', 'ENAMI',
+            new Date(2026, 0, 8), new Date(2026, 0, 18), null, 0, '9']
+        ]);
+
+        var options = {
+          height: 500,
+          gantt: {
+            criticalPathEnabled: true,
+            trackHeight: 30,
+            labelStyle: {
+              fontName: 'Roboto',
+              fontSize: 13,
+              color: '#555'
+            }
+          }
+        };
+
+        var chart = new google.visualization.Gantt(document.getElementById('gantt_chart'));
+        chart.draw(data, options);
+      }
+    </script>
+  </head>
+
+  <body>
+    <h2 style="text-align:center;">Plan Gantt - Trámite para recibir primera liquidación ENAMI</h2>
+    <div id="gantt_chart" style="width: 100%; height: 600px;"></div>
+  </body>
+</html>
